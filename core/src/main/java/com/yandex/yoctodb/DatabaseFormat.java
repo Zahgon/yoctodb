@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb;
 
 import net.jcip.annotations.ThreadSafe;
@@ -24,16 +23,12 @@ import com.yandex.yoctodb.v1.V1DatabaseFormat;
  */
 @ThreadSafe
 public abstract class DatabaseFormat {
-    public final static byte[] MAGIC = {
-            (byte) 0x40,
-            (byte) 0xC7,
-            (byte) 0x0D,
-            (byte) 0xB1
-    };
+
+    public final static byte[] MAGIC = { (byte) 0x40, (byte) 0xC7, (byte) 0x0D, (byte) 0xB1 };
 
     @NotNull
     public static DatabaseFormat getCurrent() {
-        return V1DatabaseFormat.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull

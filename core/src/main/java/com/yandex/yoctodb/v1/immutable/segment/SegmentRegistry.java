@@ -7,13 +7,11 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.v1.immutable.segment;
 
 import com.yandex.yoctodb.util.buf.Buffer;
 import net.jcip.annotations.ThreadSafe;
 import org.jetbrains.annotations.NotNull;
-
 import java.util.NoSuchElementException;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
@@ -25,6 +23,7 @@ import java.util.concurrent.ConcurrentMap;
  */
 @ThreadSafe
 public final class SegmentRegistry {
+
     private SegmentRegistry() {
         // Can't construct
     }
@@ -35,32 +34,15 @@ public final class SegmentRegistry {
     }
 
     // Segment readers
-    private final static ConcurrentMap<Integer, SegmentReader> readers =
-            new ConcurrentHashMap<>();
+    private final static ConcurrentMap<Integer, SegmentReader> readers = new ConcurrentHashMap<>();
 
-    public static void register(
-            final int type,
-            @NotNull
-            final SegmentReader reader) {
-        final SegmentReader previous = readers.putIfAbsent(type, reader);
-        if (previous != null) {
-            throw new IllegalArgumentException(
-                    "Duplicate segment readers with type " + type);
-        }
+    public static void register(final int type, @NotNull final SegmentReader reader) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
-    public static Segment read(
-            final int type,
-            @NotNull
-            final Buffer buffer) {
-        final SegmentReader reader = readers.get(type);
-        if (reader == null) {
-            throw new NoSuchElementException(
-                    "No segment reader with type " + type);
-        }
-
-        return reader.read(buffer);
+    public static Segment read(final int type, @NotNull final Buffer buffer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static {

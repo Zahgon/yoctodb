@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.immutable;
 
 import com.yandex.yoctodb.util.buf.Buffer;
@@ -15,7 +14,6 @@ import com.yandex.yoctodb.util.mutable.ArrayBitSetPool;
 import com.yandex.yoctodb.util.mutable.impl.AllocatingArrayBitSetPool;
 import net.jcip.annotations.ThreadSafe;
 import org.jetbrains.annotations.NotNull;
-
 import java.util.Collection;
 
 /**
@@ -25,34 +23,20 @@ import java.util.Collection;
  */
 @ThreadSafe
 public abstract class DatabaseReader {
+
     @NotNull
-    public IndexedDatabase from(
-            @NotNull
-            final Buffer buffer) {
-        return from(buffer, AllocatingArrayBitSetPool.INSTANCE, true);
+    public IndexedDatabase from(@NotNull final Buffer buffer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
-    public abstract IndexedDatabase from(
-            @NotNull
-            Buffer b,
-            @NotNull
-            ArrayBitSetPool bitSetPool,
-            boolean checksum);
+    public abstract IndexedDatabase from(@NotNull Buffer b, @NotNull ArrayBitSetPool bitSetPool, boolean checksum);
 
     @NotNull
-    public abstract Database composite(
-            @NotNull
-            Collection<? extends IndexedDatabase> databases,
-            @NotNull
-            ArrayBitSetPool bitSetPool);
+    public abstract Database composite(@NotNull Collection<? extends IndexedDatabase> databases, @NotNull ArrayBitSetPool bitSetPool);
 
     @NotNull
-    public Database composite(
-            @NotNull
-            final Collection<? extends IndexedDatabase> databases) {
-        return composite(
-                databases,
-                AllocatingArrayBitSetPool.INSTANCE);
+    public Database composite(@NotNull final Collection<? extends IndexedDatabase> databases) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

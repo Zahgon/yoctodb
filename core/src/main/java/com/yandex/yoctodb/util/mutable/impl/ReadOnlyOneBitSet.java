@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.util.mutable.impl;
 
 import com.yandex.yoctodb.util.buf.Buffer;
@@ -22,6 +21,7 @@ import com.yandex.yoctodb.util.mutable.BitSet;
  */
 @ThreadSafe
 public final class ReadOnlyOneBitSet implements BitSet {
+
     private final int size;
 
     public ReadOnlyOneBitSet(final int size) {
@@ -30,89 +30,70 @@ public final class ReadOnlyOneBitSet implements BitSet {
 
     @Override
     public int getSize() {
-        return size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int cardinality() {
-        return size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(final int i) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean get(final int i) {
-        assert 0 <= i && i < size;
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void clear() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean inverse() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void set() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean and(
-            @NotNull
-            final BitSet set) {
-        throw new UnsupportedOperationException();
+    public boolean and(@NotNull final BitSet set) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean or(
-            @NotNull
-            final BitSet set) {
-        throw new UnsupportedOperationException();
+    public boolean or(@NotNull final BitSet set) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean xor(
-            @NotNull BitSet set) {
-        throw new UnsupportedOperationException();
+    public boolean xor(@NotNull BitSet set) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean and(
-            @NotNull
-            Buffer longArrayBitSetInByteBuffer,
-            long startPosition,
-            int bitSetSizeInLongs) {
-        throw new UnsupportedOperationException();
+    public boolean and(@NotNull Buffer longArrayBitSetInByteBuffer, long startPosition, int bitSetSizeInLongs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean or(
-            @NotNull
-            final Buffer longArrayBitSetInByteBuffer,
-            final long startPosition,
-            final int bitSetSizeInLongs) {
-        throw new UnsupportedOperationException();
+    public boolean or(@NotNull final Buffer longArrayBitSetInByteBuffer, final long startPosition, final int bitSetSizeInLongs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean xor(
-            @NotNull
-            Buffer longArrayBitSetInByteBuffer,
-            long startPosition,
-            int bitSetSizeInLongs) {
-        throw new UnsupportedOperationException();
+    public boolean xor(@NotNull Buffer longArrayBitSetInByteBuffer, long startPosition, int bitSetSizeInLongs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,10 +101,6 @@ public final class ReadOnlyOneBitSet implements BitSet {
      */
     @Override
     public int nextSetBit(final int fromIndexInclusive) {
-        assert fromIndexInclusive >= 0;
-        if (fromIndexInclusive >= size)
-            return -1;
-        else
-            return fromIndexInclusive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

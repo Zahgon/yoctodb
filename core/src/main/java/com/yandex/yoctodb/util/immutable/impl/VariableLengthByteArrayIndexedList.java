@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.util.immutable.impl;
 
 import com.google.common.primitives.Shorts;
@@ -23,11 +22,13 @@ import org.jetbrains.annotations.NotNull;
  * @author svyatoslav
  */
 @Immutable
-public class VariableLengthByteArrayIndexedList
-        implements ByteArrayIndexedList {
+public class VariableLengthByteArrayIndexedList implements ByteArrayIndexedList {
+
     private final int elementCount;
+
     @NotNull
     private final Buffer elements;
+
     @NotNull
     private final Buffer offsets;
 
@@ -41,28 +42,12 @@ public class VariableLengthByteArrayIndexedList
      * @return new instance of VariableLengthByteArrayIndexedList
      */
     @NotNull
-    public static ByteArrayIndexedList from(
-            @NotNull
-            final Buffer buf) {
-        final int elementsCount = buf.getInt();
-        final Buffer offsets = buf.slice((elementsCount + 1) << 3);
-        final Buffer elements =
-                buf.slice().position(offsets.remaining()).slice();
-
-        return new VariableLengthByteArrayIndexedList(
-                elementsCount,
-                offsets,
-                elements);
+    public static ByteArrayIndexedList from(@NotNull final Buffer buf) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private VariableLengthByteArrayIndexedList(
-            final int elementCount,
-            @NotNull
-            final Buffer offsets,
-            @NotNull
-            final Buffer elements) {
+    private VariableLengthByteArrayIndexedList(final int elementCount, @NotNull final Buffer offsets, @NotNull final Buffer elements) {
         assert elementCount >= 0 : "Negative element count";
-
         this.elementCount = elementCount;
         this.elements = elements;
         this.offsets = offsets;
@@ -71,87 +56,41 @@ public class VariableLengthByteArrayIndexedList
     @NotNull
     @Override
     public Buffer get(final int i) {
-        assert 0 <= i && i < elementCount;
-
-        final long base = ((long) i) << 3;
-        final long start = offsets.getLong(base);
-        final long end = offsets.getLong(base + 8L);
-
-        return elements.slice(start, end - start);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getLongUnsafe(final int i) {
-        assert 0 <= i && i < elementCount;
-
-        final long base = ((long) i) << 3;
-        final long start = offsets.getLong(base);
-
-        return elements.getLong(start) ^ Long.MIN_VALUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getIntUnsafe(final int i) {
-        assert 0 <= i && i < elementCount;
-
-        final long base = ((long) i) << 3;
-        final long start = offsets.getLong(base);
-
-        return elements.getInt(start) ^ Integer.MIN_VALUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short getShortUnsafe(final int i) {
-        assert 0 <= i && i < elementCount;
-
-        final long base = ((long) i) << 3;
-        final long start = offsets.getLong(base);
-        final long end = offsets.getLong(base + 8L);
-
-        assert end - start == Short.BYTES;
-        final int res = elements.getShort(start) ^ Short.MIN_VALUE;
-
-        return Shorts.checkedCast(res);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public char getCharUnsafe(final int i) {
-        assert 0 <= i && i < elementCount;
-
-        final long base = ((long) i) << 3;
-        final long start = offsets.getLong(base);
-        final long end = offsets.getLong(base + 8L);
-
-        assert end - start == Character.BYTES;
-
-        return elements.getChar(start);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte getByteUnsafe(final int i) {
-        assert 0 <= i && i < elementCount;
-
-        final long base = ((long) i) << 3;
-        final long start = offsets.getLong(base);
-        final long end = offsets.getLong(base + 8L);
-
-        assert end - start == Byte.BYTES;
-        final int res = elements.get(start) ^ Byte.MIN_VALUE;
-
-        assert Byte.MIN_VALUE <= res && res <= Byte.MAX_VALUE;
-
-        return (byte) res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return elementCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "VariableLengthByteArrayIndexedList{" +
-                "elementCount=" + elementCount +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

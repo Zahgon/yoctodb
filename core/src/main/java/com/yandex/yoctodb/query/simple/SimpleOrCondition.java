@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.query.simple;
 
 import com.yandex.yoctodb.immutable.FilterableIndexProvider;
@@ -16,7 +15,6 @@ import com.yandex.yoctodb.util.mutable.ArrayBitSetPool;
 import com.yandex.yoctodb.util.mutable.BitSet;
 import net.jcip.annotations.Immutable;
 import org.jetbrains.annotations.NotNull;
-
 import java.util.ArrayList;
 import java.util.Collection;
 
@@ -27,31 +25,18 @@ import java.util.Collection;
  */
 @Immutable
 public final class SimpleOrCondition implements Condition {
+
     @NotNull
     private final Iterable<Condition> clauses;
 
-    public SimpleOrCondition(
-            @NotNull
-            final Collection<Condition> conditions) {
+    public SimpleOrCondition(@NotNull final Collection<Condition> conditions) {
         if (conditions.isEmpty())
             throw new IllegalArgumentException("No conditions");
-
         this.clauses = new ArrayList<>(conditions);
     }
 
     @Override
-    public boolean set(
-            @NotNull
-            final FilterableIndexProvider indexProvider,
-            @NotNull
-            final BitSet to,
-            @NotNull
-            final ArrayBitSetPool bitSetPool) {
-        boolean notEmpty = false;
-        for (Condition clause : clauses)
-            if (clause.set(indexProvider, to, bitSetPool))
-                notEmpty = true;
-
-        return notEmpty;
+    public boolean set(@NotNull final FilterableIndexProvider indexProvider, @NotNull final BitSet to, @NotNull final ArrayBitSetPool bitSetPool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

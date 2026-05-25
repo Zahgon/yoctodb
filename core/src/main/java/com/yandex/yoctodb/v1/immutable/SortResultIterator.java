@@ -7,13 +7,11 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.v1.immutable;
 
 import com.yandex.yoctodb.query.Query;
 import com.yandex.yoctodb.query.ScoredDocument;
 import org.jetbrains.annotations.NotNull;
-
 import java.util.Iterator;
 
 /**
@@ -21,40 +19,32 @@ import java.util.Iterator;
  *
  * @author incubos
  */
-class SortResultIterator
-        implements Iterator<Iterator<? extends ScoredDocument<?>>> {
+class SortResultIterator implements Iterator<Iterator<? extends ScoredDocument<?>>> {
+
     @NotNull
     private final Query query;
+
     @NotNull
     private final Iterator<QueryContext> dbs;
 
-    SortResultIterator(
-            @NotNull
-            final Query query,
-            @NotNull
-            final Iterator<QueryContext> dbs) {
+    SortResultIterator(@NotNull final Query query, @NotNull final Iterator<QueryContext> dbs) {
         this.query = query;
         this.dbs = dbs;
     }
 
     @Override
     public boolean hasNext() {
-        return dbs.hasNext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
     public Iterator<? extends ScoredDocument<?>> next() {
-        final QueryContext db = dbs.next();
-        return query.sortedUnlimited(
-                db.getDocs(),
-                db.getDatabase(),
-                db.getBitSetPool());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() {
-        throw new UnsupportedOperationException(
-                "Removal is not supported");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

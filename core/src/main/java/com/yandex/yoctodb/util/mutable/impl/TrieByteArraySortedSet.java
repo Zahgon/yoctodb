@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.util.mutable.impl;
 
 import com.google.common.primitives.Ints;
@@ -21,7 +20,6 @@ import com.yandex.yoctodb.util.mutable.ByteArraySortedSet;
 import com.yandex.yoctodb.v1.mutable.segment.Freezable;
 import net.jcip.annotations.NotThreadSafe;
 import org.jetbrains.annotations.NotNull;
-
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.*;
@@ -35,15 +33,19 @@ import java.util.*;
  */
 @NotThreadSafe
 public class TrieByteArraySortedSet implements ByteArraySortedSet {
+
     private static class Trie extends Freezable implements OutputStreamWritable {
+
         private final List<Byte> prefix = new LinkedList<>();
+
         private SortedMap<Integer, Trie> edges = new TreeMap<>();
+
         private Integer value = null;
+
         private long offset;
 
         void append(UnsignedByteArray key, int value) {
-            checkNotFrozen();
-            append(key.iterator(), value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void compress() {
@@ -55,46 +57,17 @@ public class TrieByteArraySortedSet implements ByteArraySortedSet {
                 edges = child.edges;
                 value = child.value;
             }
-
             for (Trie edge : edges.values()) {
                 edge.compress();
             }
         }
 
         void markDone() {
-            freeze();
-            compress();
-
-            final Queue<Trie> queue = new LinkedList<>();
-            queue.add(this);
-            long offset = 0;
-            while (!queue.isEmpty()) {
-                final Trie node = queue.poll();
-                node.offset = offset;
-                offset += node.getNodeSizeInBytes();
-                queue.addAll(node.edges.values());
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         int valueOf(@NotNull BufferIterator bytes) {
-            Trie node = this;
-            while (node != null) {
-                if (bytes.compareToPrefix(BufferIterator.wrapCopy(node.prefix)) < 0) {
-                    throw new NoSuchElementException();
-                }
-
-                if (bytes.hasNext()) {
-                    node = node.edges.get(bytes.next());
-                } else {
-                    if (node.value == null) {
-                        throw new NoSuchElementException();
-                    }
-
-                    return node.value;
-                }
-            }
-
-            throw new NoSuchElementException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void append(Iterator<Byte> bytes, int value) {
@@ -105,40 +78,41 @@ public class TrieByteArraySortedSet implements ByteArraySortedSet {
                     node = new Trie();
                     edges.put(key, node);
                 }
-
                 node.append(bytes, value);
             } else {
                 assert this.value == null;
-
                 this.value = value;
             }
         }
 
         private long getNodeSizeInBytes() {
-            long size = Byte.BYTES; // metadata
+            // metadata
+            long size = Byte.BYTES;
             if (prefix.size() > 0) {
-                size += Integer.BYTES + // size of prefix
-                        Byte.BYTES * prefix.size(); // prefix elements
+                size += // size of prefix
+                Integer.BYTES + // prefix elements
+                Byte.BYTES * prefix.size();
             }
-
             if (value != null) {
-                size += Integer.BYTES; // value
+                // value
+                size += Integer.BYTES;
             }
-
             if (edges.size() == 1) {
-                size += Byte.BYTES + // edge key
-                        Long.BYTES; // offset to next edge
+                size += // edge key
+                Byte.BYTES + // offset to next edge
+                Long.BYTES;
             } else if (isCondensed()) {
-                size += Byte.BYTES + // min element
-                        Byte.BYTES + // max element
-                        Long.BYTES * edges.size(); // offsets
+                size += // min element
+                Byte.BYTES + // max element
+                Byte.BYTES + // offsets
+                Long.BYTES * edges.size();
             } else if (!edges.isEmpty()) {
-                size += Byte.BYTES + // min element
-                        Byte.BYTES + // max element
-                        Long.BYTES * bitSetSizeInLongs() + // backing bitset
-                        Long.BYTES * edges.size(); // elements
+                size += // min element
+                Byte.BYTES + // max element
+                Byte.BYTES + // backing bitset
+                Long.BYTES * bitSetSizeInLongs() + // elements
+                Long.BYTES * edges.size();
             }
-
             return size;
         }
 
@@ -160,64 +134,66 @@ public class TrieByteArraySortedSet implements ByteArraySortedSet {
 
         @Override
         public long getSizeInBytes() {
-            return getNodeSizeInBytes() +
-                    edges.values()
-                            .stream()
-                            .mapToLong(Trie::getSizeInBytes)
-                            .sum();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void writeMetadata(@NotNull OutputStream os) throws IOException {
             int result = 0;
-
             if (!prefix.isEmpty()) {
-                result |= TrieNodeMetadata.PREFIX_FLAG; // prefix exists
+                // prefix exists
+                result |= TrieNodeMetadata.PREFIX_FLAG;
             }
-
             if (value != null) {
-                result |= TrieNodeMetadata.VALUE_FLAG; // value exists
+                // value exists
+                result |= TrieNodeMetadata.VALUE_FLAG;
             }
-
             if (edges.size() == 1) {
-                result |= TrieNodeMetadata.EDGES_SINGLE; // only one edge
+                // only one edge
+                result |= TrieNodeMetadata.EDGES_SINGLE;
             } else if (isCondensed()) {
-                result |= TrieNodeMetadata.EDGES_CONDENSED; // many condensed edges
+                // many condensed edges
+                result |= TrieNodeMetadata.EDGES_CONDENSED;
             } else if (!edges.isEmpty()) {
-                result |= TrieNodeMetadata.EDGES_BITSET; // many thin edges
+                // many thin edges
+                result |= TrieNodeMetadata.EDGES_BITSET;
             }
-
             os.write(result);
         }
 
         private void writeNodeTo(@NotNull OutputStream os) throws IOException {
             writeMetadata(os);
-
             if (prefix.size() > 0) {
-                os.write(Ints.toByteArray(prefix.size())); // prefix size
+                // prefix size
+                os.write(Ints.toByteArray(prefix.size()));
                 // prefix bytes
                 for (byte b : prefix) {
                     os.write(b);
                 }
             }
-
             if (value != null) {
-                os.write(Ints.toByteArray(value)); // value
+                // value
+                os.write(Ints.toByteArray(value));
             }
-
             if (edges.size() == 1) {
                 int key = getMin();
-                os.write(key); // edge key
-                os.write(Longs.toByteArray(edges.get(key).offset)); // offset to next edge
+                // edge key
+                os.write(key);
+                // offset to next edge
+                os.write(Longs.toByteArray(edges.get(key).offset));
             } else if (isCondensed()) {
-                os.write(getMin()); // min element
-                os.write(getMax()); // max element
+                // min element
+                os.write(getMin());
+                // max element
+                os.write(getMax());
                 // offsets
                 for (Trie n : edges.values()) {
                     os.write(Longs.toByteArray(n.offset));
                 }
             } else if (!edges.isEmpty()) {
-                os.write(getMin()); // min element
-                os.write(getMax()); // max element
+                // min element
+                os.write(getMin());
+                // max element
+                os.write(getMax());
                 // backing bitset
                 for (long bsChunk : edgesToBitSet().toArray()) {
                     os.write(Longs.toByteArray(bsChunk));
@@ -235,23 +211,17 @@ public class TrieByteArraySortedSet implements ByteArraySortedSet {
             for (Integer key : edges.keySet()) {
                 bs.set(key - min);
             }
-
             return bs;
         }
 
         @Override
         public void writeTo(@NotNull OutputStream os) throws IOException {
-            final Queue<Trie> queue = new LinkedList<>();
-            queue.add(this);
-            while (!queue.isEmpty()) {
-                final Trie node = queue.poll();
-                node.writeNodeTo(os);
-                queue.addAll(node.edges.values());
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private final Trie root = new Trie();
+
     private final int keysCount;
 
     public TrieByteArraySortedSet(SortedSet<UnsignedByteArray> keys) {
@@ -260,24 +230,21 @@ public class TrieByteArraySortedSet implements ByteArraySortedSet {
         for (UnsignedByteArray key : keys) {
             this.root.append(key, i++);
         }
-
         this.root.markDone();
     }
 
     @Override
     public int indexOf(@NotNull UnsignedByteArray e) throws NoSuchElementException {
-        return root.valueOf(new BufferIterator(e.toByteBuffer()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getSizeInBytes() {
-        return Integer.BYTES +
-                this.root.getSizeInBytes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeTo(@NotNull OutputStream os) throws IOException {
-        os.write(Ints.toByteArray(this.keysCount));
-        this.root.writeTo(os);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.v1.immutable;
 
 import com.yandex.yoctodb.immutable.IndexedDatabase;
@@ -21,23 +20,19 @@ import org.jetbrains.annotations.NotNull;
  * @author incubos
  */
 final class QueryContext {
+
     @NotNull
     private final BitSet docs;
+
     @NotNull
     private final IndexedDatabase database;
+
     @NotNull
     private final ArrayBitSetPool bitSetPool;
 
-    QueryContext(
-            @NotNull
-            final BitSet docs,
-            @NotNull
-            final IndexedDatabase database,
-            @NotNull
-            final ArrayBitSetPool bitSetPool) {
+    QueryContext(@NotNull final BitSet docs, @NotNull final IndexedDatabase database, @NotNull final ArrayBitSetPool bitSetPool) {
         assert !docs.isEmpty();
         assert database.getDocumentCount() == docs.getSize();
-
         this.docs = docs;
         this.database = database;
         this.bitSetPool = bitSetPool;
@@ -45,16 +40,16 @@ final class QueryContext {
 
     @NotNull
     public BitSet getDocs() {
-        return docs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     public IndexedDatabase getDatabase() {
-        return database;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     public ArrayBitSetPool getBitSetPool() {
-        return bitSetPool;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

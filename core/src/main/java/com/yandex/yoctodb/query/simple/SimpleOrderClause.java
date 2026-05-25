@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.query.simple;
 
 import com.yandex.yoctodb.immutable.IndexedDatabase;
@@ -17,7 +16,6 @@ import com.yandex.yoctodb.util.mutable.BitSet;
 import net.jcip.annotations.NotThreadSafe;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
 import java.util.Iterator;
 
 /**
@@ -27,100 +25,81 @@ import java.util.Iterator;
  */
 @NotThreadSafe
 public final class SimpleOrderClause implements OrderBy {
+
     @NotNull
     private final SimpleSelect select;
 
-    public SimpleOrderClause(
-            @NotNull
-            final SimpleSelect delegate) {
+    public SimpleOrderClause(@NotNull final SimpleSelect delegate) {
         this.select = delegate;
     }
 
     @NotNull
     @Override
-    public OrderBy and(
-            @NotNull
-            final
-            Order order) {
-        return select.orderBy(order);
+    public OrderBy and(@NotNull final Order order) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Delegated
-
     @Override
     public int getSkip() {
-        return select.getSkip();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getLimit() {
-        return select.getLimit();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasSorting() {
-        return select.hasSorting();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
-    public OrderBy orderBy(
-            @NotNull
-            final Order order) {
-        return select.orderBy(order);
+    public OrderBy orderBy(@NotNull final Order order) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
-    public Where where(
-            @NotNull
-            final Condition condition) {
-        return select.where(condition);
+    public Where where(@NotNull final Condition condition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
     public Select skip(final int skip) {
-        return select.skip(skip);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
     public Select limit(final int limit) {
-        return select.limit(limit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Nullable
     @Override
-    public BitSet filteredUnlimited(
-            @NotNull
-            final IndexedDatabase database,
-            @NotNull
-            final ArrayBitSetPool bitSetPool) {
-        return select.filteredUnlimited(database, bitSetPool);
+    public BitSet filteredUnlimited(@NotNull final IndexedDatabase database, @NotNull final ArrayBitSetPool bitSetPool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
-    public Iterator<? extends ScoredDocument<?>> sortedUnlimited(
-            @NotNull
-            final BitSet docs,
-            @NotNull
-            final IndexedDatabase database,
-            @NotNull
-            final ArrayBitSetPool bitSetPool) {
-        return select.sortedUnlimited(docs, database, bitSetPool);
+    public Iterator<? extends ScoredDocument<?>> sortedUnlimited(@NotNull final BitSet docs, @NotNull final IndexedDatabase database, @NotNull final ArrayBitSetPool bitSetPool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("CloneDoesntCallSuperClone")
     @NotNull
     @Override
     public OrderBy clone() {
-        return new SimpleOrderClause(select.clone());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return select.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

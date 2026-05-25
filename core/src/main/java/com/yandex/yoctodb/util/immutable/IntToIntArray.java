@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.util.immutable;
 
 import net.jcip.annotations.Immutable;
@@ -20,27 +19,25 @@ import org.jetbrains.annotations.NotNull;
  */
 @Immutable
 public final class IntToIntArray {
+
     private final int key;
+
     @NotNull
     private final int[] values;
+
     private final int count;
 
-    public IntToIntArray(
-            final int key,
-            @NotNull
-            final int[] values,
-            final int count) {
+    public IntToIntArray(final int key, @NotNull final int[] values, final int count) {
         assert key >= 0;
         assert count > 0;
         assert values.length >= count;
-
         this.key = key;
         this.values = values;
         this.count = count;
     }
 
     public int getKey() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,10 +47,10 @@ public final class IntToIntArray {
      */
     @NotNull
     public int[] getValues() {
-        return values;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCount() {
-        return count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

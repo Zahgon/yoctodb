@@ -7,14 +7,12 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.util.mutable.impl;
 
 import net.jcip.annotations.NotThreadSafe;
 import org.jetbrains.annotations.NotNull;
 import com.yandex.yoctodb.util.UnsignedByteArray;
 import com.yandex.yoctodb.util.mutable.ByteArraySortedSet;
-
 import java.util.*;
 
 /**
@@ -23,21 +21,16 @@ import java.util.*;
  * @author incubos
  */
 @NotThreadSafe
-abstract class AbstractByteArraySortedSet
-        implements ByteArraySortedSet {
+abstract class AbstractByteArraySortedSet implements ByteArraySortedSet {
+
     final SortedSet<UnsignedByteArray> elements;
 
-    AbstractByteArraySortedSet(
-            final SortedSet<UnsignedByteArray> elements) {
+    AbstractByteArraySortedSet(final SortedSet<UnsignedByteArray> elements) {
         this.elements = elements;
     }
 
     @Override
-    public int indexOf(
-            @NotNull
-            final UnsignedByteArray e) {
-        assert elements.contains(e) : "No such element";
-
-        return elements.headSet(e).size();
+    public int indexOf(@NotNull final UnsignedByteArray e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

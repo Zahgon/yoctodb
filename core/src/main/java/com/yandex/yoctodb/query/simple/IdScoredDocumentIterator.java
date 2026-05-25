@@ -7,13 +7,11 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.query.simple;
 
 import org.jetbrains.annotations.NotNull;
 import com.yandex.yoctodb.immutable.Database;
 import com.yandex.yoctodb.util.mutable.BitSet;
-
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
@@ -23,21 +21,18 @@ import java.util.NoSuchElementException;
  *
  * @author incubos
  */
-final class IdScoredDocumentIterator
-        implements Iterator<IdScoredDocument> {
+final class IdScoredDocumentIterator implements Iterator<IdScoredDocument> {
+
     @NotNull
     private final Database database;
+
     @NotNull
     private final BitSet docs;
+
     private int currentDoc;
 
-    IdScoredDocumentIterator(
-            @NotNull
-            final Database database,
-            @NotNull
-            final BitSet docs) {
+    IdScoredDocumentIterator(@NotNull final Database database, @NotNull final BitSet docs) {
         assert docs.getSize() == database.getDocumentCount();
-
         this.database = database;
         this.docs = docs;
         this.currentDoc = docs.nextSetBit(0);
@@ -45,22 +40,16 @@ final class IdScoredDocumentIterator
 
     @Override
     public boolean hasNext() {
-        return currentDoc >= 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IdScoredDocument next() {
-        if (!hasNext())
-            throw new NoSuchElementException();
-
-        final int id = currentDoc;
-        currentDoc = docs.nextSetBit(currentDoc + 1);
-
-        return new IdScoredDocument(database, id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() {
-        throw new UnsupportedOperationException("Removal is not supported");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

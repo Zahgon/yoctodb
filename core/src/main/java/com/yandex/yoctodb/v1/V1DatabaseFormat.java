@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.v1;
 
 import com.yandex.yoctodb.DatabaseFormat;
@@ -19,7 +18,6 @@ import com.yandex.yoctodb.v1.mutable.V1DatabaseBuilder;
 import com.yandex.yoctodb.v1.mutable.V1DocumentBuilder;
 import net.jcip.annotations.ThreadSafe;
 import org.jetbrains.annotations.NotNull;
-
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
@@ -29,10 +27,10 @@ import java.util.concurrent.atomic.AtomicReference;
  */
 @ThreadSafe
 public final class V1DatabaseFormat extends DatabaseFormat {
+
     private final static DatabaseReader DATABASE_READER = new V1DatabaseReader();
 
-    private final static AtomicReference<String> messageDigestAlgorithm =
-            new AtomicReference<>("MD5");
+    private final static AtomicReference<String> messageDigestAlgorithm = new AtomicReference<>("MD5");
 
     public final static DatabaseFormat INSTANCE = new V1DatabaseFormat();
 
@@ -42,31 +40,29 @@ public final class V1DatabaseFormat extends DatabaseFormat {
 
     @NotNull
     public static String getMessageDigestAlgorithm() {
-        return messageDigestAlgorithm.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void setMessageDigestAlgorithm(
-            @NotNull
-            final String algorithm) {
-        messageDigestAlgorithm.set(algorithm);
+    public static void setMessageDigestAlgorithm(@NotNull final String algorithm) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private final static AtomicReference<Integer> digestSize =
-            new AtomicReference<>(16); // MD5 size
+    private final static AtomicReference<Integer> digestSize = // MD5 size
+    new AtomicReference<>(16);
 
     @NotNull
     public static Integer getDigestSizeInBytes() {
-        return digestSize.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void setDigestSizeInBytes(final int size) {
-        assert size > 0;
-
-        digestSize.set(size);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public enum Feature {
-        LEGACY(6), // 0b110
+
+        // 0b110
+        LEGACY(6),
         ASCENDING_BIT_SET_INDEX(1 << 3),
         TRIE_BYTE_ARRAY_SORTED_SET(1 << 4);
 
@@ -76,24 +72,18 @@ public final class V1DatabaseFormat extends DatabaseFormat {
             this.code = code;
         }
 
-        public static int clearSupported(int value, final Feature ... features) {
-            final int supported = intValue(features);
-
-            return (value & ~supported);
+        public static int clearSupported(int value, final Feature... features) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        public static int intValue(final Feature ... features) {
-            int result = 0;
-            for (Feature feature : features) {
-                result |= feature.code;
-            }
-
-            return result;
+        public static int intValue(final Feature... features) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     // Segment types
     public enum SegmentType {
+
         // External segments should start from 10E6
         FIXED_LENGTH_FILTER(1000),
         VARIABLE_LENGTH_FILTER(2000),
@@ -112,14 +102,13 @@ public final class V1DatabaseFormat extends DatabaseFormat {
         }
 
         public int getCode() {
-            return code;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public enum MultiMapType {
-        LIST_BASED(1000),
-        LONG_ARRAY_BIT_SET_BASED(2000),
-        ASCENDING_BIT_SET_BASED(3000);
+
+        LIST_BASED(1000), LONG_ARRAY_BIT_SET_BASED(2000), ASCENDING_BIT_SET_BASED(3000);
 
         private final int code;
 
@@ -128,25 +117,25 @@ public final class V1DatabaseFormat extends DatabaseFormat {
         }
 
         public int getCode() {
-            return code;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     @NotNull
     @Override
     public DocumentBuilder newDocumentBuilder() {
-        return new V1DocumentBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
     public DatabaseBuilder newDatabaseBuilder() {
-        return new V1DatabaseBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
     public DatabaseReader getDatabaseReader() {
-        return DATABASE_READER;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.v1.mutable;
 
 import com.google.common.collect.TreeMultimap;
@@ -17,7 +16,6 @@ import org.jetbrains.annotations.NotNull;
 import com.yandex.yoctodb.mutable.AbstractDocumentBuilder;
 import com.yandex.yoctodb.mutable.DocumentBuilder;
 import com.yandex.yoctodb.util.UnsignedByteArray;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -28,68 +26,35 @@ import java.util.Map;
  */
 @NotThreadSafe
 public final class V1DocumentBuilder extends AbstractDocumentBuilder {
-    final TreeMultimap<String, UnsignedByteArray> fields =
-            TreeMultimap.create();
+
+    final TreeMultimap<String, UnsignedByteArray> fields = TreeMultimap.create();
+
     final Map<String, IndexOption> index = new HashMap<>();
+
     final Map<String, IndexType> length = new HashMap<>();
 
     @NotNull
     @Override
-    public DocumentBuilder withPayload(
-            @NotNull
-            final byte[] payload) {
-        checkNotFrozen();
-
-        return doWithField(
-                PAYLOAD,
-                UnsignedByteArrays.from(payload),
-                IndexOption.STORED,
-                IndexType.VARIABLE_LENGTH);
+    public DocumentBuilder withPayload(@NotNull final byte[] payload) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
-    public DocumentBuilder withField(
-            @NotNull
-            final String name,
-            @NotNull
-            final UnsignedByteArray value,
-            @NotNull
-            final IndexOption index,
-            @NotNull
-            final IndexType length) {
-        if (name.equals(PAYLOAD))
-            throw new IllegalArgumentException("Reserved field name <" + PAYLOAD + ">");
-
-        return doWithField(name, value, index, length);
+    public DocumentBuilder withField(@NotNull final String name, @NotNull final UnsignedByteArray value, @NotNull final IndexOption index, @NotNull final IndexType length) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
-    private DocumentBuilder doWithField(
-            @NotNull
-            final String name,
-            @NotNull
-            final UnsignedByteArray value,
-            @NotNull
-            final IndexOption index,
-            @NotNull
-            final IndexType length) {
+    private DocumentBuilder doWithField(@NotNull final String name, @NotNull final UnsignedByteArray value, @NotNull final IndexOption index, @NotNull final IndexType length) {
         checkNotFrozen();
-
         this.fields.put(name, value);
-
         final IndexOption previousIndex = this.index.put(name, index);
         if (previousIndex != null && previousIndex != index)
-            throw new IllegalArgumentException(
-                    "Current index <" + index + "> for name <" + name +
-                            "> differs from <" + previousIndex + ">");
-
+            throw new IllegalArgumentException("Current index <" + index + "> for name <" + name + "> differs from <" + previousIndex + ">");
         final IndexType previousLength = this.length.put(name, length);
         if (previousLength != null && previousLength != length)
-            throw new IllegalArgumentException(
-                    "Current length <" + length + "> for name <" + name +
-                            "> differs from <" + previousLength + ">");
-
+            throw new IllegalArgumentException("Current length <" + length + "> for name <" + name + "> differs from <" + previousLength + ">");
         return this;
     }
 }

@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.util.immutable.impl;
 
 import com.yandex.yoctodb.util.buf.Buffer;
@@ -28,18 +27,7 @@ public final class IndexToIndexMultiMapReader {
         new IndexToIndexMultiMapReader();
     }
 
-    public static IndexToIndexMultiMap from(
-            final Buffer byteBuffer) {
-        final int type = byteBuffer.getInt();
-        if (type == V1DatabaseFormat.MultiMapType.LIST_BASED.getCode()) {
-            return IntIndexToIndexMultiMap.from(byteBuffer.slice());
-        } else if (type == V1DatabaseFormat.MultiMapType.LONG_ARRAY_BIT_SET_BASED.getCode()) {
-            return BitSetIndexToIndexMultiMap.from(byteBuffer.slice());
-        } else if (type == V1DatabaseFormat.MultiMapType.ASCENDING_BIT_SET_BASED.getCode()) {
-            return AscendingBitSetIndexToIndexMultiMap.from(byteBuffer.slice());
-        } else {
-            throw new UnsupportedOperationException(
-                    "Unsupported IndexToIndexMultiMap type: " + type);
-        }
+    public static IndexToIndexMultiMap from(final Buffer byteBuffer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

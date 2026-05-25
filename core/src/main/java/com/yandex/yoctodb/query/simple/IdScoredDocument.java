@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.query.simple;
 
 import net.jcip.annotations.Immutable;
@@ -21,18 +20,15 @@ import com.yandex.yoctodb.query.ScoredDocument;
  * @author incubos
  */
 @Immutable
-public final class IdScoredDocument
-        implements ScoredDocument<IdScoredDocument> {
+public final class IdScoredDocument implements ScoredDocument<IdScoredDocument> {
+
     @NotNull
     private final Database database;
+
     private final int id;
 
-    public IdScoredDocument(
-            @NotNull
-            final Database database,
-            final int id) {
+    public IdScoredDocument(@NotNull final Database database, final int id) {
         assert 0 <= id && id < database.getDocumentCount();
-
         this.database = database;
         this.id = id;
     }
@@ -40,18 +36,16 @@ public final class IdScoredDocument
     @NotNull
     @Override
     public Database getDatabase() {
-        return database;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getDocument() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public int compareTo(
-            @NotNull
-            final IdScoredDocument o) {
-        throw new UnsupportedOperationException("Comparing is not supported");
+    public int compareTo(@NotNull final IdScoredDocument o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

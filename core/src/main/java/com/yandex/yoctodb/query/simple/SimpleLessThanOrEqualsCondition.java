@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.query.simple;
 
 import com.yandex.yoctodb.immutable.FilterableIndexProvider;
@@ -25,33 +24,20 @@ import com.yandex.yoctodb.util.mutable.BitSet;
  * @author incubos
  */
 @Immutable
-public final class SimpleLessThanOrEqualsCondition
-        extends AbstractTermCondition {
+public final class SimpleLessThanOrEqualsCondition extends AbstractTermCondition {
+
     @NotNull
     private final Buffer value;
 
-    public SimpleLessThanOrEqualsCondition(
-            @NotNull
-            final String fieldName,
-            @NotNull
-            final UnsignedByteArray value) {
+    public SimpleLessThanOrEqualsCondition(@NotNull final String fieldName, @NotNull final UnsignedByteArray value) {
         super(fieldName);
-
         if (value.length() == 0)
             throw new IllegalArgumentException("Empty value");
-
         this.value = value.toByteBuffer();
     }
 
     @Override
-    public boolean set(
-            @NotNull
-            final FilterableIndexProvider indexProvider,
-            @NotNull
-            final BitSet to,
-            @NotNull
-            final ArrayBitSetPool bitSetPool) {
-        final FilterableIndex index = indexProvider.getFilter(getFieldName());
-        return index != null && index.lessThan(to, value, true);
+    public boolean set(@NotNull final FilterableIndexProvider indexProvider, @NotNull final BitSet to, @NotNull final ArrayBitSetPool bitSetPool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

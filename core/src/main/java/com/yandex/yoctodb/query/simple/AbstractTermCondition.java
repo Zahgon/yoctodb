@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.query.simple;
 
 import com.yandex.yoctodb.query.TermCondition;
@@ -21,24 +20,21 @@ import org.jetbrains.annotations.NotNull;
  */
 @Immutable
 abstract class AbstractTermCondition implements TermCondition {
+
     @NotNull
     private final String fieldName;
 
-    AbstractTermCondition(
-            @NotNull
-            final String fieldName) {
+    AbstractTermCondition(@NotNull final String fieldName) {
         this.fieldName = fieldName;
     }
 
     @NotNull
     String getFieldName() {
-        return fieldName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return this.getClass().getSimpleName() +
-               "{fieldName='" + fieldName + '\'' +
-               '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.util.immutable.impl;
 
 import com.google.common.primitives.Chars;
@@ -24,120 +23,70 @@ import org.jetbrains.annotations.NotNull;
  * @author incubos
  */
 @Immutable
-public final class FixedLengthByteArraySortedSet
-        extends AbstractByteArraySortedSet {
+public final class FixedLengthByteArraySortedSet extends AbstractByteArraySortedSet {
+
     private final int elementSize;
+
     private final int size;
+
     private final Buffer elements;
 
     @NotNull
-    public static FixedLengthByteArraySortedSet from(
-            @NotNull
-            final Buffer buf) {
-        final int elementSize = buf.getInt();
-        final int elementsCount = buf.getInt();
-
-        return new FixedLengthByteArraySortedSet(
-                elementSize,
-                elementsCount,
-                buf.slice());
+    public static FixedLengthByteArraySortedSet from(@NotNull final Buffer buf) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private FixedLengthByteArraySortedSet(
-            final int elementSize,
-            final int elementCount,
-            final Buffer elements) {
+    private FixedLengthByteArraySortedSet(final int elementSize, final int elementCount, final Buffer elements) {
         assert elementSize >= 0 : "Negative element size";
         assert elementCount >= 0 : "Negative element count";
-
         this.elementSize = elementSize;
         this.size = elementCount;
         this.elements = elements;
     }
 
     @Override
-    protected int compare(
-            final int ith,
-            @NotNull
-            final Buffer that) {
-        assert 0 <= ith && ith < size;
-
-        return UnsignedByteArrays.compare(
-                elements,
-                ith * elementSize,
-                elementSize,
-                that);
+    protected int compare(final int ith, @NotNull final Buffer that) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
     public Buffer get(final int i) {
-        assert 0 <= i && i < size;
-
-        return elements.slice(((long) i) * elementSize, elementSize);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getLongUnsafe(final int i) {
-        assert 0 <= i && i < size;
-
-        assert elementSize == Long.BYTES;
-
-        return elements.getLong(((long) i) << 3) ^ Long.MIN_VALUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getIntUnsafe(final int i) {
-        assert 0 <= i && i < size;
-
-        assert elementSize == Integer.BYTES;
-
-        return elements.getInt(((long) i) << 2) ^ Integer.MIN_VALUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short getShortUnsafe(final int i) {
-        assert 0 <= i && i < size;
-
-        assert elementSize == Short.BYTES;
-
-        final int res = elements.getShort(((long) i) << 1) ^ Short.MIN_VALUE;
-
-        return Shorts.checkedCast(res);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public char getCharUnsafe(final int i) {
-        assert 0 <= i && i < size;
-
-        assert elementSize == Chars.BYTES;
-
-        return elements.getChar(((long) i) << 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte getByteUnsafe(final int i) {
-        assert 0 <= i && i < size;
-
-        assert elementSize == Byte.BYTES;
-
-        final int res = elements.get(((long) i)) ^ Byte.MIN_VALUE;
-
-        assert Byte.MIN_VALUE <= res && res <= Byte.MAX_VALUE;
-
-        return (byte) res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "FixedLengthByteArraySortedSet{" +
-               "elementSize=" + elementSize +
-               ", size=" + size +
-               '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

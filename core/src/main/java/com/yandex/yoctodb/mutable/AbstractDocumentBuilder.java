@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.mutable;
 
 import com.yandex.yoctodb.util.UnsignedByteArray;
@@ -22,94 +21,51 @@ import org.jetbrains.annotations.NotNull;
  * @author incubos
  */
 @NotThreadSafe
-public abstract class AbstractDocumentBuilder
-        extends Freezable
-        implements DocumentBuilder {
+public abstract class AbstractDocumentBuilder extends Freezable implements DocumentBuilder {
+
     @NotNull
     @Override
-    public DocumentBuilder withField(
-            @NotNull
-            final String name,
-            @NotNull
-            final UnsignedByteArray value,
-            @NotNull
-            final IndexOption index) {
-        return withField(name, value, index, IndexType.VARIABLE_LENGTH);
+    public DocumentBuilder withField(@NotNull final String name, @NotNull final UnsignedByteArray value, @NotNull final IndexOption index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
-    public DocumentBuilder withField(
-            @NotNull
-            final String name,
-            final boolean value,
-            @NotNull
-            final IndexOption index) {
-        return withField(name, UnsignedByteArrays.from(value), index, IndexType.FIXED_LENGTH);
+    public DocumentBuilder withField(@NotNull final String name, final boolean value, @NotNull final IndexOption index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
-    public DocumentBuilder withField(
-            @NotNull
-            final String name,
-            final byte value,
-            @NotNull
-            final IndexOption index) {
-        return withField(name, UnsignedByteArrays.from(value), index, IndexType.FIXED_LENGTH);
+    public DocumentBuilder withField(@NotNull final String name, final byte value, @NotNull final IndexOption index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
-    public DocumentBuilder withField(
-            @NotNull
-            final String name,
-            final short value,
-            @NotNull
-            final IndexOption index) {
-        return withField(name, UnsignedByteArrays.from(value), index, IndexType.FIXED_LENGTH);
+    public DocumentBuilder withField(@NotNull final String name, final short value, @NotNull final IndexOption index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
-    public DocumentBuilder withField(
-            @NotNull
-            final String name,
-            final int value,
-            @NotNull
-            final IndexOption index) {
-        return withField(name, UnsignedByteArrays.from(value), index, IndexType.FIXED_LENGTH);
+    public DocumentBuilder withField(@NotNull final String name, final int value, @NotNull final IndexOption index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
-    public DocumentBuilder withField(
-            @NotNull
-            final String name,
-            final long value,
-            @NotNull
-            final IndexOption index) {
-        return withField(name, UnsignedByteArrays.from(value), index, IndexType.FIXED_LENGTH);
+    public DocumentBuilder withField(@NotNull final String name, final long value, @NotNull final IndexOption index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public DocumentBuilder withField(
-            @NotNull
-            final String name,
-            final char value,
-            @NotNull
-            final IndexOption index) {
-        return withField(name, UnsignedByteArrays.from(value), index, IndexType.FIXED_LENGTH);
+    public DocumentBuilder withField(@NotNull final String name, final char value, @NotNull final IndexOption index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
-    public DocumentBuilder withField(
-            @NotNull
-            final String name,
-            @NotNull
-            final String value,
-            @NotNull
-            final IndexOption index) {
-        return withField(name, UnsignedByteArrays.from(value), index, IndexType.VARIABLE_LENGTH);
+    public DocumentBuilder withField(@NotNull final String name, @NotNull final String value, @NotNull final IndexOption index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

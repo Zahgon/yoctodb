@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.query.simple;
 
 import net.jcip.annotations.Immutable;
@@ -21,31 +20,28 @@ import com.yandex.yoctodb.query.Order;
  */
 @Immutable
 public final class SimpleDescendingOrder implements Order {
+
     @NotNull
     private final String fieldName;
 
-    public SimpleDescendingOrder(
-            @NotNull
-            final String fieldName) {
+    public SimpleDescendingOrder(@NotNull final String fieldName) {
         this.fieldName = fieldName;
     }
 
     @Override
     @NotNull
     public String getFieldName() {
-        return fieldName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
     public SortOrder getOrder() {
-        return SortOrder.DESC;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "SimpleDescendingOrder{" +
-                "fieldName='" + fieldName + '\'' +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -7,20 +7,21 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.util.common;
 
 import com.yandex.yoctodb.util.buf.Buffer;
 import org.jetbrains.annotations.NotNull;
-
 import java.nio.ByteBuffer;
 import java.util.Collection;
 import java.util.NoSuchElementException;
 
 public final class BufferIterator {
+
     @NotNull
     private final Buffer buffer;
+
     private final long limit;
+
     private long position;
 
     public BufferIterator(@NotNull Buffer buffer) {
@@ -36,15 +37,11 @@ public final class BufferIterator {
     }
 
     public final boolean hasNext() {
-        return position < limit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final int next() {
-        if (hasNext()) {
-            return Byte.toUnsignedInt(buffer.get(position++));
-        } else {
-            throw new NoSuchElementException("Empty iterator");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,24 +53,10 @@ public final class BufferIterator {
      *         positive value if it was lexicographically larger than {@code prefix}
      */
     public final int compareToPrefix(@NotNull BufferIterator prefix) {
-        while (this.hasNext() && prefix.hasNext()) {
-            int result = Integer.compare(this.next(), prefix.next());
-            if (result != 0) {
-                return result;
-            }
-        }
-
-        return prefix.hasNext() ? -1 : 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static BufferIterator wrapCopy(@NotNull final Collection<Byte> bytes) {
-        final ByteBuffer allocated = ByteBuffer.allocate(bytes.size());
-        for (Byte b : bytes) {
-            allocated.put(b);
-        }
-        allocated.rewind();
-
-        final Buffer buf = Buffer.from(allocated);
-        return new BufferIterator(buf);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

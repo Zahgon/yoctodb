@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.v1.immutable.segment;
 
 import com.yandex.yoctodb.util.buf.Buffer;
@@ -19,6 +18,7 @@ import org.jetbrains.annotations.NotNull;
  * @author incubos
  */
 final class Segments {
+
     private Segments() {
         //
     }
@@ -36,13 +36,8 @@ final class Segments {
      * @return segment slice
      */
     @NotNull
-    static Buffer extract(
-            @NotNull
-            final Buffer from) {
-        final long size = from.getLong();
-        final Buffer result = from.slice(size);
-        from.advance(size);
-        return result;
+    static Buffer extract(@NotNull final Buffer from) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,13 +48,7 @@ final class Segments {
      * @return extracted string
      */
     @NotNull
-    static String extractString(
-            @NotNull
-            final Buffer from) {
-        final int size = from.getInt();
-        final byte[] buffer = new byte[size];
-        from.get(buffer);
-
-        return new String(buffer);
+    static String extractString(@NotNull final Buffer from) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

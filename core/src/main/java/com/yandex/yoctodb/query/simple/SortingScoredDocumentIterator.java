@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.query.simple;
 
 import com.google.common.collect.Iterators;
@@ -20,7 +19,6 @@ import com.yandex.yoctodb.util.immutable.IntToIntArray;
 import com.yandex.yoctodb.util.mutable.BitSet;
 import net.jcip.annotations.NotThreadSafe;
 import org.jetbrains.annotations.NotNull;
-
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Iterator;
@@ -32,31 +30,27 @@ import java.util.List;
  * @author incubos
  */
 @NotThreadSafe
-final class SortingScoredDocumentIterator
-        implements Iterator<SimpleScoredDocument> {
+final class SortingScoredDocumentIterator implements Iterator<SimpleScoredDocument> {
+
     @NotNull
     private final Database ctx;
+
     @NotNull
     private final SortableIndex[] indexes;
+
     @NotNull
     private final Order.SortOrder[] orders;
+
     @NotNull
     private final Iterator<IntToIntArray> baseIterator;
+
     @NotNull
     private Iterator<LocalScoredDocument> chunk;
 
-    SortingScoredDocumentIterator(
-            @NotNull
-            final IndexedDatabase ctx,
-            @NotNull
-            final BitSet docs,
-            @NotNull
-            final List<Order> sorts) {
+    SortingScoredDocumentIterator(@NotNull final IndexedDatabase ctx, @NotNull final BitSet docs, @NotNull final List<Order> sorts) {
         assert !docs.isEmpty();
         assert !sorts.isEmpty();
-
         this.ctx = ctx;
-
         // Preparing sorting structures
         indexes = new SortableIndex[sorts.size()];
         orders = new Order.SortOrder[sorts.size()];
@@ -68,57 +62,39 @@ final class SortingScoredDocumentIterator
                 i++;
             }
         }
-
         // Building base iterator
         if (orders[0].isAscending())
             baseIterator = indexes[0].ascending(docs);
         else
             baseIterator = indexes[0].descending(docs);
-
         assert baseIterator.hasNext();
-
         this.chunk = Collections.emptyIterator();
     }
 
     @Override
     public boolean hasNext() {
-        return chunk.hasNext() || baseIterator.hasNext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private int withOrder(
-            final Order.SortOrder order,
-            final int value) {
+    private int withOrder(final Order.SortOrder order, final int value) {
         return order.isAscending() ? value : -value;
     }
 
     private void fillChunk() {
         assert !chunk.hasNext();
-
         final IntToIntArray taggedDocuments = baseIterator.next();
         final int firstValueIndex = taggedDocuments.getKey();
         final int[] ids = taggedDocuments.getValues();
         final int count = taggedDocuments.getCount();
-
         assert count > 0;
-
         final LocalScoredDocument[] docs = new LocalScoredDocument[count];
-
         for (int i = 0; i < count; i++) {
             final int id = ids[i];
             final int[] sortValueIndexes = new int[indexes.length];
             sortValueIndexes[0] = firstValueIndex;
-            for (int s = 1; s < sortValueIndexes.length; s++)
-                sortValueIndexes[s] =
-                        withOrder(
-                                orders[s],
-                                indexes[s].getSortValueIndex(id));
-
-            docs[i] =
-                    new LocalScoredDocument(
-                            id,
-                            new LocalScore(sortValueIndexes));
+            for (int s = 1; s < sortValueIndexes.length; s++) sortValueIndexes[s] = withOrder(orders[s], indexes[s].getSortValueIndex(id));
+            docs[i] = new LocalScoredDocument(id, new LocalScore(sortValueIndexes));
         }
-
         // Special case for good index selectivity
         if (docs.length == 1) {
             chunk = Iterators.singletonIterator(docs[0]);
@@ -130,94 +106,62 @@ final class SortingScoredDocumentIterator
 
     @Override
     public SimpleScoredDocument next() {
-        if (!chunk.hasNext())
-            fillChunk();
-
-        return chunk.next().toScoredDocument();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() {
-        throw new UnsupportedOperationException("Removal is not supported");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Score based on sort value indexes
      */
     private final class LocalScore implements Comparable<LocalScore> {
+
         @NotNull
         private final int[] sortValueIndexes;
 
-        private LocalScore(
-                @NotNull
-                final int[] sortValueIndexes) {
+        private LocalScore(@NotNull final int[] sortValueIndexes) {
             assert sortValueIndexes.length > 0;
-
             this.sortValueIndexes = sortValueIndexes;
         }
 
         @Override
-        public int compareTo(
-                @NotNull
-                final LocalScore o) {
-            assert sortValueIndexes.length == o.sortValueIndexes.length;
-
-            for (int i = 0; i < sortValueIndexes.length; i++) {
-                final int cmp =
-                        Integer.compare(
-                                sortValueIndexes[i],
-                                o.sortValueIndexes[i]);
-                if (cmp != 0) {
-                    return cmp;
-                }
-            }
-
-            return 0;
+        public int compareTo(@NotNull final LocalScore o) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @NotNull
         SimpleDocumentMultiScore toScore() {
-            final Buffer[] sortValues =
-                    new Buffer[sortValueIndexes.length];
-            for (int i = 0; i < sortValueIndexes.length; i++) {
-                sortValues[i] =
-                        indexes[i].getSortValue(
-                                Math.abs(sortValueIndexes[i]));
-            }
-
-            return new SimpleDocumentMultiScore(orders, sortValues);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     /**
      * Document scored using {@link LocalScore}
      */
-    private final class LocalScoredDocument
-            implements Comparable<LocalScoredDocument> {
+    private final class LocalScoredDocument implements Comparable<LocalScoredDocument> {
+
         @NotNull
         private final LocalScore score;
+
         private final int id;
 
-        private LocalScoredDocument(
-                final int id,
-                @NotNull
-                final LocalScore score) {
+        private LocalScoredDocument(final int id, @NotNull final LocalScore score) {
             assert id >= 0;
-
             this.id = id;
             this.score = score;
         }
 
         @Override
-        public int compareTo(
-                @NotNull
-                final LocalScoredDocument o) {
-            return score.compareTo(o.score);
+        public int compareTo(@NotNull final LocalScoredDocument o) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @NotNull
         SimpleScoredDocument toScoredDocument() {
-            return new SimpleScoredDocument(ctx, score.toScore(), id);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

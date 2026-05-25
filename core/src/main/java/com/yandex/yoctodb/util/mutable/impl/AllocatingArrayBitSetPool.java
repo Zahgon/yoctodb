@@ -12,8 +12,8 @@ import org.jetbrains.annotations.NotNull;
  */
 @ThreadSafe
 public final class AllocatingArrayBitSetPool implements ArrayBitSetPool {
-    public static final ArrayBitSetPool INSTANCE =
-            new AllocatingArrayBitSetPool();
+
+    public static final ArrayBitSetPool INSTANCE = new AllocatingArrayBitSetPool();
 
     private AllocatingArrayBitSetPool() {
         // Do nothing
@@ -22,13 +22,11 @@ public final class AllocatingArrayBitSetPool implements ArrayBitSetPool {
     @NotNull
     @Override
     public ArrayBitSet borrowSet(final int size) {
-        return LongArrayBitSet.zero(size);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void returnSet(
-            @NotNull
-            final ArrayBitSet set) {
-        // Do nothing
+    public void returnSet(@NotNull final ArrayBitSet set) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

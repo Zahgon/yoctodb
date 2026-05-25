@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.query;
 
 import net.jcip.annotations.Immutable;
@@ -20,19 +19,24 @@ import org.jetbrains.annotations.NotNull;
  */
 @Immutable
 public interface Order {
+
     enum SortOrder {
+
         ASC {
+
             @Override
             public boolean isAscending() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-        DESC {
+        }
+        , DESC {
+
             @Override
             public boolean isAscending() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         // To make orders exhaustive
         public abstract boolean isAscending();

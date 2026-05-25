@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.util.mutable.impl;
 
 import com.google.common.primitives.Ints;
@@ -16,7 +15,6 @@ import com.yandex.yoctodb.util.mutable.IndexToIndexMultiMap;
 import com.yandex.yoctodb.v1.V1DatabaseFormat;
 import net.jcip.annotations.NotThreadSafe;
 import org.jetbrains.annotations.NotNull;
-
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.Collection;
@@ -52,63 +50,36 @@ import java.util.Collection;
  */
 @NotThreadSafe
 public final class IntIndexToIndexMultiMap implements IndexToIndexMultiMap {
+
     private final Collection<? extends Collection<Integer>> map;
+
     private final long sizeInBytes;
 
-    public IntIndexToIndexMultiMap(
-            @NotNull
-            final Collection<? extends Collection<Integer>> map) {
+    public IntIndexToIndexMultiMap(@NotNull final Collection<? extends Collection<Integer>> map) {
         this.map = map;
         long elements = 0;
         for (Collection<Integer> ids : map) {
             elements += ids.size();
         }
-        this.sizeInBytes =
-                4L + // type
-                4L + // keys count
-                (8L + 4L) * map.size() + // offsets + sizes
-                4L * elements;    // set elements
+        this.sizeInBytes = // type
+        4L + // keys count
+        4L + // offsets + sizes
+        (8L + 4L) * map.size() + // set elements
+        4L * elements;
     }
 
     @Override
     public long getSizeInBytes() {
-        return sizeInBytes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void writeTo(
-            @NotNull
-            final OutputStream os) throws IOException {
-        // Type
-        os.write(
-                Ints.toByteArray(
-                        V1DatabaseFormat.MultiMapType.LIST_BASED.getCode()));
-
-        // Keys count
-        os.write(Ints.toByteArray(map.size()));
-
-        // Offsets
-        long offset = 0L;
-        for (Collection<Integer> value : map) {
-            os.write(Longs.toByteArray(offset));
-            offset += 4L + 4L * value.size();
-        }
-
-        // Sets
-        for (Collection<Integer> value : map) {
-            os.write(Ints.toByteArray(value.size()));
-
-            for (Integer v : value) {
-                assert v >= 0;
-                os.write(Ints.toByteArray(v));
-            }
-        }
+    public void writeTo(@NotNull final OutputStream os) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "IntIndexToIndexMultiMap{" +
-               "keys=" + map.size() +
-               '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -7,11 +7,9 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.util;
 
 import org.jetbrains.annotations.NotNull;
-
 import java.io.IOException;
 import java.io.OutputStream;
 import java.security.MessageDigest;
@@ -22,49 +20,40 @@ import java.security.MessageDigest;
  * @author incubos
  */
 public final class MessageDigestOutputStreamWrapper extends OutputStream {
+
     @NotNull
     private final OutputStream delegate;
+
     @NotNull
     private final MessageDigest digest;
 
-    public MessageDigestOutputStreamWrapper(
-            @NotNull
-            final OutputStream delegate,
-            @NotNull
-            final MessageDigest digest) {
+    public MessageDigestOutputStreamWrapper(@NotNull final OutputStream delegate, @NotNull final MessageDigest digest) {
         this.delegate = delegate;
         this.digest = digest;
     }
 
     @NotNull
     public byte[] digest() {
-        return digest.digest();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void write(final int b) throws IOException {
-        digest.update((byte) b);
-        delegate.write(b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void write(
-            @NotNull
-            final byte[] b,
-            final int off,
-            final int len)
-            throws IOException {
-        digest.update(b, off, len);
-        delegate.write(b, off, len);
+    public void write(@NotNull final byte[] b, final int off, final int len) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void flush() throws IOException {
-        delegate.flush();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws IOException {
-        delegate.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

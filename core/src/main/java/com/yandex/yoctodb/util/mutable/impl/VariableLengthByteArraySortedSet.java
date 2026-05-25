@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.util.mutable.impl;
 
 import com.google.common.primitives.Ints;
@@ -17,7 +16,6 @@ import com.yandex.yoctodb.util.UnsignedByteArray;
 import com.yandex.yoctodb.util.mutable.ByteArraySortedSet;
 import net.jcip.annotations.NotThreadSafe;
 import org.jetbrains.annotations.NotNull;
-
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.SortedSet;
@@ -28,54 +26,32 @@ import java.util.SortedSet;
  * @author incubos
  */
 @NotThreadSafe
-public final class VariableLengthByteArraySortedSet
-        extends AbstractByteArraySortedSet {
+public final class VariableLengthByteArraySortedSet extends AbstractByteArraySortedSet {
+
     private final long sizeInBytes;
 
-    public VariableLengthByteArraySortedSet(
-            @NotNull
-            final SortedSet<UnsignedByteArray> elements) {
+    public VariableLengthByteArraySortedSet(@NotNull final SortedSet<UnsignedByteArray> elements) {
         super(elements);
-
         long elementSize = 0;
-        for (OutputStreamWritable e : elements)
-            elementSize += e.getSizeInBytes();
-
-        this.sizeInBytes =
-                4L + // Element count
-                8L * (elements.size() + 1) + // Element offsets
-                elementSize; // Element array size
+        for (OutputStreamWritable e : elements) elementSize += e.getSizeInBytes();
+        this.sizeInBytes = // Element count
+        4L + // Element offsets
+        8L * (elements.size() + 1) + // Element array size
+        elementSize;
     }
 
     @Override
     public long getSizeInBytes() {
-        return sizeInBytes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void writeTo(
-            @NotNull
-            final OutputStream os) throws IOException {
-        // Element count
-        os.write(Ints.toByteArray(elements.size()));
-
-        // Element offsets
-        long elementOffset = 0;
-        for (OutputStreamWritable e : elements) {
-            os.write(Longs.toByteArray(elementOffset));
-            elementOffset += e.getSizeInBytes();
-        }
-        os.write(Longs.toByteArray(elementOffset));
-
-        // Elements
-        for (OutputStreamWritable e : elements)
-            e.writeTo(os);
+    public void writeTo(@NotNull final OutputStream os) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "VariableLengthByteArraySortedSet{" +
-               "elementsCount=" + elements.size() +
-               '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

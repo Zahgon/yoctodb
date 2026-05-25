@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.query.simple;
 
 import com.yandex.yoctodb.immutable.FilterableIndexProvider;
@@ -25,30 +24,16 @@ import org.jetbrains.annotations.NotNull;
  */
 @Immutable
 public final class SimpleNotCondition implements Condition {
+
     @NotNull
     private final Condition delegate;
 
-    public SimpleNotCondition(
-            @NotNull
-            final Condition delegate) {
+    public SimpleNotCondition(@NotNull final Condition delegate) {
         this.delegate = delegate;
     }
 
     @Override
-    public boolean set(
-            @NotNull
-            final FilterableIndexProvider indexProvider,
-            @NotNull
-            final BitSet to,
-            @NotNull
-            final ArrayBitSetPool bitSetPool) {
-        final ArrayBitSet result = bitSetPool.borrowSet(to.getSize());
-        try {
-            delegate.set(indexProvider, result, bitSetPool);
-            result.inverse();
-            return to.or(result);
-        } finally {
-            bitSetPool.returnSet(result);
-        }
+    public boolean set(@NotNull final FilterableIndexProvider indexProvider, @NotNull final BitSet to, @NotNull final ArrayBitSetPool bitSetPool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

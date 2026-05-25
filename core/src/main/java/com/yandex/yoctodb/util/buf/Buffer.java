@@ -7,13 +7,11 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.util.buf;
 
 import com.yandex.yoctodb.util.UnsignedByteArrays;
 import net.jcip.annotations.NotThreadSafe;
 import org.jetbrains.annotations.NotNull;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.RandomAccessFile;
@@ -29,59 +27,30 @@ import java.nio.channels.FileChannel;
  */
 @NotThreadSafe
 public abstract class Buffer implements Comparable<Buffer> {
+
     @NotNull
-    public static Buffer from(
-            @NotNull
-            final ByteBuffer buf) {
-        return new ByteBufferWrapper(buf);
+    public static Buffer from(@NotNull final ByteBuffer buf) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
-    public static Buffer from(
-            @NotNull
-            final byte[] buf) {
-        return Buffer.from(ByteBuffer.wrap(buf));
+    public static Buffer from(@NotNull final byte[] buf) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
-    public static Buffer from(
-            @NotNull
-            final FileChannel file) {
-        return new FileChannelBuffer(file);
+    public static Buffer from(@NotNull final FileChannel file) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
-    public static Buffer mmap(
-            @NotNull
-            final File f,
-            @SuppressWarnings("SameParameterValue")
-            final boolean forceToMemory) throws IOException {
-        assert f.exists() : "File doesn't exist: " + f;
-        assert f.length() <= Integer.MAX_VALUE :
-                "mmapping of files >2 GB is not supported yet";
-
-        // Mapping the file
-        final MappedByteBuffer buffer;
-        try (RandomAccessFile raf = new RandomAccessFile(f, "r")) {
-            try (FileChannel ch = raf.getChannel()) {
-                buffer = ch.map(FileChannel.MapMode.READ_ONLY, 0, f.length());
-            }
-        }
-
-        // Forcing data loading
-        if (forceToMemory) {
-            buffer.load();
-        }
-
-        // Setting byte order
-        return Buffer.from(buffer.order(ByteOrder.BIG_ENDIAN));
+    public static Buffer mmap(@NotNull final File f, @SuppressWarnings("SameParameterValue") final boolean forceToMemory) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
-    public static Buffer mmap(
-            @NotNull
-            final File f) throws IOException {
-        return mmap(f, true);
+    public static Buffer mmap(@NotNull final File f) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract long position();
@@ -97,11 +66,7 @@ public abstract class Buffer implements Comparable<Buffer> {
     public abstract long remaining();
 
     public byte[] toByteArray() {
-        assert remaining() <= Integer.MAX_VALUE;
-
-        final byte[] result = new byte[(int) remaining()];
-        get(result);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract Buffer get(byte[] dst, int offset, int length);
@@ -129,55 +94,32 @@ public abstract class Buffer implements Comparable<Buffer> {
     public abstract short getShort(long index);
 
     public Buffer slice() {
-        return slice(remaining());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Buffer slice(long size) {
-        assert size <= remaining();
-        return slice(position(), size);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract Buffer slice(long from, long size);
 
     @Override
     public boolean equals(final Object ob) {
-        if (this == ob) {
-            return true;
-        }
-
-        if (!(ob instanceof Buffer)) {
-            return false;
-        }
-
-        final Buffer that = (Buffer) ob;
-        return compareTo(that) == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        long h = 1;
-        final long l = limit();
-        for (long i = position(); i < l; i++)
-            h = 31 * h + get(i);
-        return (int) h;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public int compareTo(
-            @NotNull
-            final Buffer that) {
-        return UnsignedByteArrays.compare(this, that);
+    public int compareTo(@NotNull final Buffer that) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getClass().getName() +
-               "[pos=" +
-               position() +
-               " lim=" +
-               limit() +
-               " rem=" +
-               remaining() +
-               "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

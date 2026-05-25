@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.util.immutable.impl;
 
 import com.yandex.yoctodb.util.buf.Buffer;
@@ -21,104 +20,22 @@ import com.yandex.yoctodb.util.immutable.ByteArraySortedSet;
  * @author incubos
  */
 @Immutable
-abstract class AbstractByteArraySortedSet
-        implements ByteArraySortedSet {
+abstract class AbstractByteArraySortedSet implements ByteArraySortedSet {
 
-    protected abstract int compare(
-            int ith,
-            @NotNull
-            Buffer that);
+    protected abstract int compare(int ith, @NotNull Buffer that);
 
     @Override
-    public int indexOf(
-            @NotNull
-            final Buffer e) {
-        int start = 0;
-        int end = size() - 1;
-        while (start <= end) {
-            final int mid = (start + end) >>> 1;
-            final int compare = compare(mid, e);
-            if (compare < 0) {
-                start = mid + 1;
-            } else if (compare > 0) {
-                end = mid - 1;
-            } else {
-                return mid;
-            }
-        }
-
-        return -1;
+    public int indexOf(@NotNull final Buffer e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public int indexOfGreaterThan(
-            @NotNull
-            final Buffer e,
-            final boolean orEquals,
-            final int upToIndexInclusive) {
-        assert 0 <= upToIndexInclusive && upToIndexInclusive < size();
-
-        int start = 0;
-        int end = upToIndexInclusive;
-        while (start <= end) {
-            final int mid = (start + end) >>> 1;
-            final int compare = compare(mid, e);
-            if (compare < 0) {
-                start = mid + 1;
-            } else if (compare > 0) {
-                end = mid - 1;
-            } else if (orEquals) {
-                // Found equal
-                return mid;
-            } else if (mid == upToIndexInclusive) {
-                // Equal is the last element, so not found not equal
-                return -1;
-            } else {
-                // Equal is not the last element, so not equal is the next
-                return mid + 1;
-            }
-        }
-
-        if (start <= upToIndexInclusive) {
-            return start;
-        } else {
-            return -1;
-        }
+    public int indexOfGreaterThan(@NotNull final Buffer e, final boolean orEquals, final int upToIndexInclusive) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public int indexOfLessThan(
-            @NotNull
-            final Buffer e,
-            final boolean orEquals,
-            final int fromIndexInclusive) {
-        assert 0 <= fromIndexInclusive && fromIndexInclusive < size();
-
-        int start = fromIndexInclusive;
-        int end = size() - 1;
-        while (start <= end) {
-            final int mid = (start + end) >>> 1;
-            final int compare = compare(mid, e);
-            if (compare < 0) {
-                start = mid + 1;
-            } else if (compare > 0) {
-                end = mid - 1;
-            } else if (orEquals) {
-                // Found equal
-                return mid;
-            } else if (mid == fromIndexInclusive) {
-                // Equal is the first element, so not found not equal
-                return -1;
-            } else {
-                // Equal is not the first element, so not equal is the previous
-                return mid - 1;
-            }
-        }
-
-        if (end >= fromIndexInclusive) {
-            return end;
-        } else {
-            return -1;
-        }
+    public int indexOfLessThan(@NotNull final Buffer e, final boolean orEquals, final int fromIndexInclusive) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

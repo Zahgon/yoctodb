@@ -7,13 +7,11 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.util.mutable.impl;
 
 import com.yandex.yoctodb.util.mutable.ArrayBitSet;
 import net.jcip.annotations.ThreadSafe;
 import org.jetbrains.annotations.NotNull;
-
 import java.util.ArrayDeque;
 import java.util.Deque;
 
@@ -23,21 +21,20 @@ import java.util.Deque;
  * @author incubos
  */
 @ThreadSafe
-public final class ThreadLocalCachedArrayBitSetPool
-        extends AbstractCachedArrayBitSetPool {
+public final class ThreadLocalCachedArrayBitSetPool extends AbstractCachedArrayBitSetPool {
+
     private static class Cache extends ThreadLocal<Deque<long[]>> {
+
         @Override
         protected Deque<long[]> initialValue() {
-            return new ArrayDeque<>();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     @NotNull
     private final ThreadLocal<Deque<long[]>> cache = new Cache();
 
-    public ThreadLocalCachedArrayBitSetPool(
-            final int sizeHint,
-            final float loadFactor) {
+    public ThreadLocalCachedArrayBitSetPool(final int sizeHint, final float loadFactor) {
         super(sizeHint, loadFactor);
     }
 
@@ -47,6 +44,6 @@ public final class ThreadLocalCachedArrayBitSetPool
 
     @Override
     protected Deque<long[]> getCache() {
-        return cache.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.v1.mutable.segment;
 
 import net.jcip.annotations.NotThreadSafe;
@@ -19,15 +18,14 @@ import net.jcip.annotations.NotThreadSafe;
  */
 @NotThreadSafe
 public abstract class Freezable {
+
     private boolean frozen = false;
 
     public void freeze() {
-        frozen = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void checkNotFrozen() {
-        if (frozen) {
-            throw new IllegalStateException("Already frozen");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

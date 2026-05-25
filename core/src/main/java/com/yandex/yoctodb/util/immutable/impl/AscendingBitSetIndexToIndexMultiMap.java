@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.util.immutable.impl;
 
 import com.yandex.yoctodb.util.buf.Buffer;
@@ -19,7 +18,6 @@ import com.yandex.yoctodb.util.mutable.impl.LongArrayBitSet;
 import com.yandex.yoctodb.util.mutable.impl.ThreadLocalCachedArrayBitSetPool;
 import net.jcip.annotations.Immutable;
 import org.jetbrains.annotations.NotNull;
-
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.stream.IntStream;
@@ -36,34 +34,28 @@ import java.util.stream.Stream;
  */
 @Immutable
 public class AscendingBitSetIndexToIndexMultiMap implements IndexToIndexMultiMap {
+
     private final int keysCount;
+
     @NotNull
     private final Buffer elements;
+
     private final int bitSetSizeInLongs;
+
     private final long bitSetSizeInBytes;
 
-    private volatile BitSet nonNullBitSet; // lazy-evaluated
-    private volatile ThreadLocalCachedArrayBitSetPool bitSetPool; // lazy-evaluated
+    // lazy-evaluated
+    private volatile BitSet nonNullBitSet;
+
+    // lazy-evaluated
+    private volatile ThreadLocalCachedArrayBitSetPool bitSetPool;
 
     @NotNull
-    public static AscendingBitSetIndexToIndexMultiMap from(
-            @NotNull
-            final Buffer buf) {
-        final int keysCount = buf.getInt();
-        final int bitSetSizeInLongs = buf.getInt();
-        final Buffer elements = buf.slice();
-
-        return new AscendingBitSetIndexToIndexMultiMap(
-                keysCount,
-                elements.slice(),
-                bitSetSizeInLongs);
+    public static AscendingBitSetIndexToIndexMultiMap from(@NotNull final Buffer buf) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private AscendingBitSetIndexToIndexMultiMap(
-            final int keysCount,
-            @NotNull
-            final Buffer elements,
-            final int bitSetSizeInLongs) {
+    private AscendingBitSetIndexToIndexMultiMap(final int keysCount, @NotNull final Buffer elements, final int bitSetSizeInLongs) {
         assert keysCount >= 0 : "Negative keys count";
         this.keysCount = keysCount;
         this.bitSetSizeInLongs = bitSetSizeInLongs;
@@ -79,10 +71,8 @@ public class AscendingBitSetIndexToIndexMultiMap implements IndexToIndexMultiMap
                     bitSetPool = new ThreadLocalCachedArrayBitSetPool(bitSetSizeInLongs * Long.SIZE, 1.0f);
                 }
             }
-
             return bitSetPool.borrowSet(size);
         }
-
         return pool.borrowSet(size);
     }
 
@@ -105,9 +95,7 @@ public class AscendingBitSetIndexToIndexMultiMap implements IndexToIndexMultiMap
                 }
             }
         }
-
         assert result.getSize() == sizeHint;
-
         return result;
     }
 
@@ -122,13 +110,8 @@ public class AscendingBitSetIndexToIndexMultiMap implements IndexToIndexMultiMap
      * @return true if destination have non-zero bits afterwards, false otherwise
      */
     @Override
-    public boolean get(
-            @NotNull
-            final BitSet dest,
-            final int key) {
-        assert 0 <= key && key < keysCount;
-
-        return getBetween(dest, key, key + 1);
+    public boolean get(@NotNull final BitSet dest, final int key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,13 +125,8 @@ public class AscendingBitSetIndexToIndexMultiMap implements IndexToIndexMultiMap
      * @return true if destination have non-zero bits afterwards, false otherwise
      */
     @Override
-    public boolean getFrom(
-            @NotNull
-            final BitSet dest,
-            final int fromInclusive) {
-        assert 0 <= fromInclusive && fromInclusive < keysCount;
-
-        return getBetween(dest, fromInclusive, keysCount);
+    public boolean getFrom(@NotNull final BitSet dest, final int fromInclusive) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,18 +140,8 @@ public class AscendingBitSetIndexToIndexMultiMap implements IndexToIndexMultiMap
      * @return true if destination have non-zero bits afterwards, false otherwise
      */
     @Override
-    public boolean getTo(
-            @NotNull
-            final BitSet dest,
-            final int toExclusive) {
-        assert 0 < toExclusive && toExclusive <= keysCount;
-
-        // edge case optimization
-        if (toExclusive == keysCount) {
-            return dest.or(getNonNull(dest.getSize()));
-        }
-
-        return dest.or(elements, toExclusive * bitSetSizeInBytes, bitSetSizeInLongs);
+    public boolean getTo(@NotNull final BitSet dest, final int toExclusive) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,84 +156,38 @@ public class AscendingBitSetIndexToIndexMultiMap implements IndexToIndexMultiMap
      * @return true if destination have non-zero bits afterwards, false otherwise
      */
     @Override
-    public boolean getBetween(
-            @NotNull
-            final BitSet dest,
-            final int fromInclusive,
-            final int toExclusive) {
-        assert 0 <= fromInclusive &&
-                fromInclusive < toExclusive &&
-                toExclusive <= keysCount;
-
-        final ArrayBitSet target = borrowBitSet(dest.getSize());
-
-        try {
-            getTo(target, toExclusive);
-
-            // edge case optimization
-            if (fromInclusive != 0) {
-                target.xor(elements, fromInclusive * bitSetSizeInBytes, bitSetSizeInLongs);
-            }
-
-            return dest.or(target);
-        } finally {
-            release(target);
-        }
+    public boolean getBetween(@NotNull final BitSet dest, final int fromInclusive, final int toExclusive) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getKeysCount() {
-        return keysCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "AscendingBitSetIndexToIndexMultiMap{" +
-                "keysCount=" + keysCount +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
-    public Iterator<IntToIntArray> ascending(
-            @NotNull
-            final BitSet valueFilter) {
-        final ArrayBitSet bs = LongArrayBitSet.zero(valueFilter.getSize());
-        return IntStream.iterate(0, i -> i + 1)
-                .mapToObj(i -> getIntToIntArray(valueFilter, bs, i))
-                .limit(keysCount)
-                .iterator();
+    public Iterator<IntToIntArray> ascending(@NotNull final BitSet valueFilter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
-    public Iterator<IntToIntArray> descending(
-            @NotNull
-            final BitSet valueFilter) {
-        final ArrayBitSet bs = LongArrayBitSet.zero(valueFilter.getSize());
-        return IntStream.iterate(keysCount - 1, i -> i - 1)
-                .mapToObj(i -> getIntToIntArray(valueFilter, bs, i))
-                .limit(keysCount)
-                .iterator();
+    public Iterator<IntToIntArray> descending(@NotNull final BitSet valueFilter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
-    private IntToIntArray getIntToIntArray(
-            @NotNull
-            final BitSet valueFilter,
-            final ArrayBitSet dest,
-            final int i) {
+    private IntToIntArray getIntToIntArray(@NotNull final BitSet valueFilter, final ArrayBitSet dest, final int i) {
         dest.clear();
         get(dest, i);
         dest.and(valueFilter);
         final int count = dest.cardinality();
-
-        return new IntToIntArray(
-                i,
-                IntStream.iterate(dest.nextSetBit(0), b -> dest.nextSetBit(b + 1))
-                        .limit(count)
-                        .toArray(),
-                count
-        );
+        return new IntToIntArray(i, IntStream.iterate(dest.nextSetBit(0), b -> dest.nextSetBit(b + 1)).limit(count).toArray(), count);
     }
 }

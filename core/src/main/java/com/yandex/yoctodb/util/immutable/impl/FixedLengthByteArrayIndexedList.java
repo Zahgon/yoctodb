@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.util.immutable.impl;
 
 import com.google.common.primitives.Shorts;
@@ -22,32 +21,22 @@ import org.jetbrains.annotations.NotNull;
  * @author incubos
  */
 @Immutable
-public class FixedLengthByteArrayIndexedList
-        implements ByteArrayIndexedList {
+public class FixedLengthByteArrayIndexedList implements ByteArrayIndexedList {
+
     private final int elementSize;
+
     private final int elementCount;
+
     private final Buffer elements;
 
     @NotNull
-    public static ByteArrayIndexedList from(
-            @NotNull
-            final Buffer buf) {
-        final int elementSize = buf.getInt();
-        final int elementCount = buf.getInt();
-
-        return new FixedLengthByteArrayIndexedList(
-                elementSize,
-                elementCount,
-                buf.slice());
+    public static ByteArrayIndexedList from(@NotNull final Buffer buf) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private FixedLengthByteArrayIndexedList(
-            final int elementSize,
-            final int elementCount,
-            final Buffer elements) {
+    private FixedLengthByteArrayIndexedList(final int elementSize, final int elementCount, final Buffer elements) {
         assert elementSize >= 0 : "Negative element size";
         assert elementCount >= 0 : "Negative element count";
-
         this.elementSize = elementSize;
         this.elementCount = elementCount;
         this.elements = elements;
@@ -56,67 +45,41 @@ public class FixedLengthByteArrayIndexedList
     @NotNull
     @Override
     public Buffer get(final int i) {
-        assert 0 <= i && i < elementCount;
-
-        return elements.slice(((long) i) * elementSize, elementSize);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getLongUnsafe(final int i) {
-        assert 0 <= i && i < elementCount;
-        assert elementSize == Long.BYTES;
-
-        return elements.getLong() ^ Long.MIN_VALUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getIntUnsafe(final int i) {
-        assert 0 <= i && i < elementCount;
-        assert elementSize == Integer.BYTES;
-
-        return elements.getInt() ^ Integer.MIN_VALUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short getShortUnsafe(final int i) {
-        assert 0 <= i && i < elementCount;
-        assert elementSize == Short.BYTES;
-
-        final int res = elements.getShort() ^ Short.MIN_VALUE;
-
-        return Shorts.checkedCast(res);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public char getCharUnsafe(final int i) {
-        assert 0 <= i && i < elementCount;
-        assert elementSize == Character.BYTES;
-
-        return elements.getChar();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte getByteUnsafe(final int i) {
-        assert 0 <= i && i < elementCount;
-        assert elementSize == Byte.BYTES;
-
-        final int res = elements.get() ^ Byte.MIN_VALUE;
-
-        assert Byte.MIN_VALUE <= res && res <= Byte.MAX_VALUE;
-
-        return (byte) res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return elementCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "FixedLengthByteArrayIndexedList{" +
-                "elementSize=" + elementSize +
-                ", elementCount=" + elementCount +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

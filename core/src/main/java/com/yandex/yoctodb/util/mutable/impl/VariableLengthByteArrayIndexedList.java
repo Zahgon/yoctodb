@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.util.mutable.impl;
 
 import com.google.common.primitives.Ints;
@@ -17,7 +16,6 @@ import com.yandex.yoctodb.util.UnsignedByteArray;
 import com.yandex.yoctodb.util.mutable.ByteArrayIndexedList;
 import net.jcip.annotations.NotThreadSafe;
 import org.jetbrains.annotations.NotNull;
-
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.Collection;
@@ -28,15 +26,14 @@ import java.util.Collection;
  * @author incubos
  */
 @NotThreadSafe
-public final class VariableLengthByteArrayIndexedList
-        implements ByteArrayIndexedList {
+public final class VariableLengthByteArrayIndexedList implements ByteArrayIndexedList {
+
     @NotNull
     private final Collection<UnsignedByteArray> elements;
+
     private final long elementSize;
 
-    public VariableLengthByteArrayIndexedList(
-            @NotNull
-            final Collection<UnsignedByteArray> elements) {
+    public VariableLengthByteArrayIndexedList(@NotNull final Collection<UnsignedByteArray> elements) {
         this.elements = elements;
         long elementSize = 0;
         for (UnsignedByteArray element : elements) {
@@ -47,35 +44,16 @@ public final class VariableLengthByteArrayIndexedList
 
     @Override
     public long getSizeInBytes() {
-        return 4L + // Element count
-               8L * (elements.size() + 1L) + // Element offsets
-               elementSize; // Element array size
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void writeTo(
-            @NotNull
-            final OutputStream os) throws IOException {
-        // Element count
-        os.write(Ints.toByteArray(elements.size()));
-
-        // Element offsets
-        long elementOffset = 0;
-        for (OutputStreamWritable e : elements) {
-            os.write(Longs.toByteArray(elementOffset));
-            elementOffset += e.getSizeInBytes();
-        }
-        os.write(Longs.toByteArray(elementOffset));
-
-        // Elements
-        for (OutputStreamWritable e : elements)
-            e.writeTo(os);
+    public void writeTo(@NotNull final OutputStream os) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "VariableLengthByteArrayIndexedList{" +
-               "elementsCount=" + elements.size() +
-               '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

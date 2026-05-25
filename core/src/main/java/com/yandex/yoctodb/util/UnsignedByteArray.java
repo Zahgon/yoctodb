@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.util;
 
 import com.google.common.primitives.Bytes;
@@ -16,7 +15,6 @@ import com.yandex.yoctodb.util.buf.Buffer;
 import net.jcip.annotations.Immutable;
 import net.jcip.annotations.NotThreadSafe;
 import org.jetbrains.annotations.NotNull;
-
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.ByteBuffer;
@@ -33,77 +31,57 @@ import java.util.Iterator;
  */
 @Immutable
 @NotThreadSafe
-public final class UnsignedByteArray
-        implements Comparable<UnsignedByteArray>,
-                   Iterable<Byte>,
-                   OutputStreamWritable {
+public final class UnsignedByteArray implements Comparable<UnsignedByteArray>, Iterable<Byte>, OutputStreamWritable {
+
     @NotNull
     final byte[] data;
+
     private int hash;
 
-    UnsignedByteArray(
-            @NotNull
-            final byte[] data) {
+    UnsignedByteArray(@NotNull final byte[] data) {
         this.data = data;
     }
 
     @NotNull
     public Buffer toByteBuffer() {
-        return Buffer.from(ByteBuffer.wrap(data));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<Byte> iterator() {
-        return Bytes.asList(data).iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int length() {
-        return data.length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEmpty() {
-        return data.length == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getSizeInBytes() {
-        return length();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void writeTo(
-            @NotNull
-            final OutputStream os) throws IOException {
-        os.write(data);
+    public void writeTo(@NotNull final OutputStream os) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        if (hash == 0) {
-            hash = Arrays.hashCode(data);
-        }
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(final Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-
-        final UnsignedByteArray that = (UnsignedByteArray) o;
-
-        return Arrays.equals(data, that.data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public int compareTo(
-            @NotNull
-            final UnsignedByteArray o) {
-        if (this == o) {
-            return 0;
-        } else {
-            return UnsignedBytes.lexicographicalComparator()
-                                .compare(this.data, o.data);
-        }
+    public int compareTo(@NotNull final UnsignedByteArray o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

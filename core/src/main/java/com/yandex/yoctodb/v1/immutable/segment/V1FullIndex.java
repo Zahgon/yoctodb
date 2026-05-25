@@ -7,7 +7,6 @@
  *
  * A copy of the License is also available at http://mozilla.org/MPL/2.0/.
  */
-
 package com.yandex.yoctodb.v1.immutable.segment;
 
 import com.yandex.yoctodb.immutable.FilterableIndex;
@@ -25,7 +24,6 @@ import com.yandex.yoctodb.util.mutable.BitSet;
 import com.yandex.yoctodb.v1.V1DatabaseFormat;
 import net.jcip.annotations.Immutable;
 import org.jetbrains.annotations.NotNull;
-
 import java.util.Iterator;
 
 /**
@@ -35,222 +33,110 @@ import java.util.Iterator;
  * @author incubos
  */
 @Immutable
-public final class V1FullIndex
-        implements FilterableIndex, SortableIndex, Segment {
+public final class V1FullIndex implements FilterableIndex, SortableIndex, Segment {
+
     @NotNull
     private final String fieldName;
+
     @NotNull
     private final V1FilterableIndex filterableDelegate;
+
     @NotNull
     private final V1SortableIndex sortableDelegate;
 
-    private V1FullIndex(
-            @NotNull
-            final String fieldName,
-            @NotNull
-            final ByteArraySortedSet values,
-            @NotNull
-            final IndexToIndexMultiMap valueToDocuments,
-            @NotNull
-            final IndexToIndexMap documentToValue) {
+    private V1FullIndex(@NotNull final String fieldName, @NotNull final ByteArraySortedSet values, @NotNull final IndexToIndexMultiMap valueToDocuments, @NotNull final IndexToIndexMap documentToValue) {
         // May be constructed only from SegmentReader
         this.fieldName = fieldName;
-        this.filterableDelegate =
-                new V1FilterableIndex(
-                        fieldName,
-                        values,
-                        valueToDocuments);
-        this.sortableDelegate =
-                new V1SortableIndex(
-                        fieldName,
-                        values,
-                        valueToDocuments,
-                        documentToValue);
+        this.filterableDelegate = new V1FilterableIndex(fieldName, values, valueToDocuments);
+        this.sortableDelegate = new V1SortableIndex(fieldName, values, valueToDocuments, documentToValue);
     }
 
     @NotNull
     @Override
     public String getFieldName() {
-        return fieldName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean eq(
-            @NotNull
-            final BitSet dest,
-            @NotNull
-            final Buffer value) {
-        return filterableDelegate.eq(dest, value);
+    public boolean eq(@NotNull final BitSet dest, @NotNull final Buffer value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean in(
-            @NotNull
-            final BitSet dest,
-            @NotNull
-            final Buffer... value) {
-        return filterableDelegate.in(dest, value);
+    public boolean in(@NotNull final BitSet dest, @NotNull final Buffer... value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean lessThan(
-            @NotNull
-            final BitSet dest,
-            @NotNull
-            final Buffer value,
-            final boolean orEquals) {
-        return filterableDelegate.lessThan(dest, value, orEquals);
+    public boolean lessThan(@NotNull final BitSet dest, @NotNull final Buffer value, final boolean orEquals) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean greaterThan(
-            @NotNull
-            final BitSet dest,
-            @NotNull
-            final Buffer value,
-            final boolean orEquals) {
-        return filterableDelegate.greaterThan(dest, value, orEquals);
+    public boolean greaterThan(@NotNull final BitSet dest, @NotNull final Buffer value, final boolean orEquals) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean between(
-            @NotNull
-            final BitSet dest,
-            @NotNull
-            final Buffer from,
-            final boolean fromInclusive,
-            @NotNull
-            final Buffer to,
-            final boolean toInclusive) {
-        return filterableDelegate.between(
-                dest,
-                from,
-                fromInclusive,
-                to,
-                toInclusive);
+    public boolean between(@NotNull final BitSet dest, @NotNull final Buffer from, final boolean fromInclusive, @NotNull final Buffer to, final boolean toInclusive) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getSortValueIndex(final int document) {
-        return sortableDelegate.getSortValueIndex(document);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
     public Buffer getSortValue(final int index) {
-        return sortableDelegate.getSortValue(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
     public Buffer getStoredValue(final int document) {
-        return sortableDelegate.getStoredValue(document);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getLongValue(final int document) {
-        return sortableDelegate.getLongValue(document);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getIntValue(final int document) {
-        return sortableDelegate.getIntValue(document);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short getShortValue(final int document) {
-        return sortableDelegate.getShortValue(document);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public char getCharValue(final int document) {
-        return sortableDelegate.getCharValue(document);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte getByteValue(final int document) {
-        return sortableDelegate.getByteValue(document);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
-    public Iterator<IntToIntArray> ascending(
-            @NotNull
-            final BitSet docs) {
-        return sortableDelegate.ascending(docs);
+    public Iterator<IntToIntArray> ascending(@NotNull final BitSet docs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     @Override
-    public Iterator<IntToIntArray> descending(
-            @NotNull
-            final BitSet docs) {
-        return sortableDelegate.descending(docs);
+    public Iterator<IntToIntArray> descending(@NotNull final BitSet docs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static void registerReader() {
-        SegmentRegistry.register(
-                V1DatabaseFormat.SegmentType.FIXED_LENGTH_FULL_INDEX.getCode(),
-                new SegmentReader() {
-                    @NotNull
-                    @Override
-                    public Segment read(
-                            @NotNull
-                            final Buffer buffer) {
-                        final String fieldName = Segments.extractString(buffer);
-
-                        final ByteArraySortedSet values =
-                                FixedLengthByteArraySortedSet.from(
-                                        Segments.extract(buffer));
-
-                        final IndexToIndexMultiMap valueToDocuments =
-                                IndexToIndexMultiMapReader.from(
-                                        Segments.extract(buffer));
-
-                        final IndexToIndexMap documentToValues =
-                                IntIndexToIndexMap.from(
-                                        Segments.extract(buffer));
-
-                        return new V1FullIndex(
-                                fieldName,
-                                values,
-                                valueToDocuments,
-                                documentToValues);
-                    }
-
-
-                });
-
-        SegmentRegistry.register(
-                V1DatabaseFormat.SegmentType
-                        .VARIABLE_LENGTH_FULL_INDEX
-                        .getCode(),
-                new SegmentReader() {
-                    @NotNull
-                    @Override
-                    public Segment read(
-                            @NotNull
-                            final Buffer buffer) {
-                        final String fieldName = Segments.extractString(buffer);
-
-                        final ByteArraySortedSet values =
-                                VariableLengthByteArraySortedSet.from(
-                                        Segments.extract(buffer));
-
-                        final IndexToIndexMultiMap valueToDocuments =
-                                IndexToIndexMultiMapReader.from(
-                                        Segments.extract(buffer));
-
-                        final IndexToIndexMap documentToValues =
-                                IntIndexToIndexMap.from(
-                                        Segments.extract(buffer));
-
-                        return new V1FullIndex(
-                                fieldName,
-                                values,
-                                valueToDocuments,
-                                documentToValues);
-                    }
-                });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
